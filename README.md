@@ -4,6 +4,8 @@
 
 Turn **1 cobweb into 9 string** with a shapeless crafting recipe. Web2String is a vanilla Minecraft Java datapack by [myzticdev](https://mc.myztic.dev/). Put a cobweb in any slot of your inventory crafting grid or a crafting table. The recipe can be used immediately by placing the cobweb manually.
 
+![Minecraft Java crafting table showing one cobweb and an output of nine string](docs/Web2String-crafting-table.png)
+
 ## Downloads
 
 Use [GitHub Releases](https://github.com/myzticdev/Web2String/releases). Development builds are available from the latest successful [Build and validate workflow](https://github.com/myzticdev/Web2String/actions/workflows/ci.yml).
