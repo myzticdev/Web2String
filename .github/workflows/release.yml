@@ -2,6 +2,8 @@ name: Tagged release
 on:
   push:
     tags: ['v*']
+    branches: ['main']
+    paths: ['.github/release-version']
 permissions:
   contents: write
 concurrency:
@@ -21,9 +23,19 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          tag="$GITHUB_REF_NAME"
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            tag="$GITHUB_REF_NAME"
+            target=(--verify-tag)
+          else
+            tag="$(cat .github/release-version)"
+            target=(--target "$GITHUB_SHA")
+            if [ -n "$(git ls-remote --refs origin "refs/tags/$tag")" ]; then
+              echo "Release tag $tag already exists."
+              exit 1
+            fi
+          fi
           if [[ ! "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
             echo "Expected a vMAJOR.MINOR.PATCH release tag."
             exit 1
           fi
-          gh release create "$tag" dist/* --verify-tag --title "Web2String $tag" --generate-notes
+          gh release create "$tag" dist/* "${target[@]}" --title "Web2String $tag" --generate-notes
